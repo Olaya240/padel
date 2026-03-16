@@ -1,6 +1,7 @@
 import { useState, useRef } from 'react'
 import { motion, AnimatePresence, useInView, useScroll, useTransform } from 'framer-motion'
 import { Plus, Minus } from 'lucide-react'
+import StaggerHeading from './StaggerHeading'
 
 const faqs = [
   {
@@ -99,9 +100,13 @@ export default function FAQ() {
                 FAQ
               </span>
             </div>
-            <h2 className="font-sans font-bold text-4xl sm:text-5xl md:text-6xl text-gray-900 leading-tight">
-              Frequently Asked Question
-            </h2>
+            <StaggerHeading
+              as="h2"
+              text="Frequently Asked Question"
+              isActive={isInView}
+              delay={0.1}
+              className="font-sans font-bold text-4xl sm:text-5xl md:text-6xl text-gray-900 leading-tight"
+            />
           </motion.div>
 
           {/* Right — accordion with gentle parallax */}

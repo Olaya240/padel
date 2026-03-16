@@ -1,6 +1,7 @@
 import { motion, useScroll, useTransform, useInView } from 'framer-motion'
 import { useRef } from 'react'
 import { Users, BookOpen, Star } from 'lucide-react'
+import StaggerHeading from './StaggerHeading'
 
 const services = [
   {
@@ -57,9 +58,13 @@ export default function Services() {
               Services
             </span>
           </div>
-          <h2 className="font-sans font-bold text-3xl sm:text-4xl md:text-5xl text-bg leading-tight">
-            Our Services & Activities
-          </h2>
+          <StaggerHeading
+            as="h2"
+            text="Our Services & Activities"
+            isActive={isInView}
+            delay={0.08}
+            className="font-sans font-bold text-3xl sm:text-4xl md:text-5xl text-bg leading-tight"
+          />
         </motion.div>
 
         {/* Cards */}

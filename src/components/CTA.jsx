@@ -2,6 +2,7 @@ import { motion, useScroll, useTransform } from 'framer-motion'
 import { useInView } from 'framer-motion'
 import { useRef } from 'react'
 import { ArrowUpRight } from 'lucide-react'
+import StaggerHeading from './StaggerHeading'
 
 export default function CTA() {
   const ref = useRef(null)
@@ -39,9 +40,13 @@ export default function CTA() {
           transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
           className="max-w-xl"
         >
-          <h2 className="font-sans font-bold text-5xl sm:text-6xl md:text-7xl text-white leading-tight mb-5">
-            Ready to play<br />with us?
-          </h2>
+          <StaggerHeading
+            as="h2"
+            lines={["Ready to play", "with us?"]}
+            isActive={isInView}
+            delay={0.1}
+            className="font-sans font-bold text-5xl sm:text-6xl md:text-7xl text-white leading-tight mb-5"
+          />
 
           <p className="text-white/70 text-sm sm:text-base font-body leading-relaxed mb-8 max-w-sm">
             Experience padel like never before — friendly matches, skill-building

@@ -1,6 +1,7 @@
 import { motion, useScroll, useTransform, useInView } from 'framer-motion'
 import { useRef } from 'react'
 import { ArrowRight } from 'lucide-react'
+import StaggerHeading from './StaggerHeading'
 
 const certifications = ['LPF', 'FAP', 'WPT', 'USPA', 'FEP']
 
@@ -63,9 +64,13 @@ export default function Coaches() {
                 </span>
               </div>
 
-              <h2 className="font-sans font-bold text-3xl sm:text-4xl md:text-5xl text-white leading-tight mb-5">
-                Meet Our Coaches
-              </h2>
+              <StaggerHeading
+                as="h2"
+                text="Meet Our Coaches"
+                isActive={isInView}
+                delay={0.1}
+                className="font-sans font-bold text-3xl sm:text-4xl md:text-5xl text-white leading-tight mb-5"
+              />
 
               <p className="text-white/60 text-sm sm:text-base font-body leading-relaxed mb-8 max-w-md">
                 Get to know our certified coaches — passionate about teaching, dedicated to

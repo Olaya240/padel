@@ -1,6 +1,7 @@
 import { motion, useScroll, useTransform, useInView } from 'framer-motion'
 import { useRef } from 'react'
 import { CheckCircle2 } from 'lucide-react'
+import StaggerHeading from './StaggerHeading'
 
 const plans = [
   {
@@ -67,9 +68,13 @@ export default function Pricing() {
               Pricing
             </span>
           </div>
-          <h2 className="font-sans font-bold text-4xl sm:text-5xl md:text-6xl text-gray-900 leading-tight">
-            Choose Your Plan
-          </h2>
+          <StaggerHeading
+            as="h2"
+            text="Choose Your Plan"
+            isActive={isInView}
+            delay={0.1}
+            className="font-sans font-bold text-4xl sm:text-5xl md:text-6xl text-gray-900 leading-tight"
+          />
         </motion.div>
 
         {/* Cards */}

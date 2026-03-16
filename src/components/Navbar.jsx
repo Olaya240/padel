@@ -6,10 +6,32 @@ const navLinks = ['Home', 'About', 'Services', 'Pricing', 'Testimonials']
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
+  const [hidden, setHidden] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 50)
+    let lastScrollY = window.scrollY
+    const scrollThreshold = 150 // Pixels scrolled before hiding
+    const scrollDelta = 5 // Minimum scroll change to trigger hide/show
+
+    const handleScroll = () => {
+      const currentScrollY = window.scrollY
+      const isScrolled = currentScrollY > 50
+
+      setScrolled(isScrolled)
+
+      // Only check for hide/show after passing the initial threshold
+      if (Math.abs(currentScrollY - lastScrollY) > scrollDelta) {
+        if (currentScrollY > lastScrollY && currentScrollY > scrollThreshold) {
+          setHidden(true)
+        } else {
+          setHidden(false)
+        }
+      }
+
+      lastScrollY = currentScrollY > 0 ? currentScrollY : 0
+    }
+
     window.addEventListener('scroll', handleScroll)
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
@@ -18,9 +40,9 @@ export default function Navbar() {
     <>
       <motion.nav
         initial={{ y: -80, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.6, ease: 'easeOut' }}
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+        animate={{ y: hidden ? -80 : 0, opacity: hidden ? 0 : 1 }}
+        transition={{ duration: 0.4, ease: 'easeInOut' }}
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
           scrolled ? 'backdrop-blur-xl bg-black/30 border-b border-white/10 shadow-lg' : ''
         }`}
       >

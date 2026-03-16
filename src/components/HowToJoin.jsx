@@ -1,5 +1,6 @@
 import { motion, useScroll, useTransform, useInView } from 'framer-motion'
 import { useRef } from 'react'
+import StaggerHeading from './StaggerHeading'
 
 const steps = [
   { num: '01', title: 'Fill in the registration form', desc: 'Weekly or monthly friendly matches to meet new players and enjoy great games.' },
@@ -43,14 +44,13 @@ export default function HowToJoin() {
               </span>
             </motion.div>
 
-            <motion.h2
-              initial={{ opacity: 0, y: 24 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.6, delay: 0.1 }}
+            <StaggerHeading
+              as="h2"
+              lines={["How to Join Our", "Communities"]}
+              isActive={isInView}
+              delay={0.1}
               className="font-sans font-bold text-3xl sm:text-4xl md:text-5xl text-gray-900 leading-tight mb-8"
-            >
-              How to Join Our<br />Communities
-            </motion.h2>
+            />
 
             <div>
               {steps.map((step, i) => (

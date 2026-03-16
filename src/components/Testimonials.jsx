@@ -1,6 +1,7 @@
 import { useState, useRef } from 'react'
 import { motion, AnimatePresence, useInView, useScroll, useTransform } from 'framer-motion'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
+import StaggerHeading from './StaggerHeading'
 
 const testimonials = [
   {
@@ -67,9 +68,13 @@ export default function Testimonials() {
               testimonials
             </span>
           </div>
-          <h2 className="font-sans font-bold text-4xl sm:text-5xl md:text-6xl text-gray-900 leading-tight">
-            What Our Members Say
-          </h2>
+          <StaggerHeading
+            as="h2"
+            text="What Our Members Say"
+            isActive={isInView}
+            delay={0.1}
+            className="font-sans font-bold text-4xl sm:text-5xl md:text-6xl text-gray-900 leading-tight"
+          />
         </motion.div>
 
         {/* Main slider row */}

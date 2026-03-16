@@ -1,5 +1,6 @@
 import { useRef } from 'react'
 import { motion, useScroll, useTransform, useInView } from 'framer-motion'
+import StaggerHeading from './StaggerHeading'
 
 export default function About() {
   const sectionRef = useRef(null)
@@ -35,14 +36,13 @@ export default function About() {
             <span className="text-[10px] text-gray-400 font-body uppercase tracking-widest text-center">About</span>
           </motion.div>
 
-          <motion.h2
-            initial={{ opacity: 0, y: 24 }}
-            animate={headIn ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.65, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+          <StaggerHeading
+            as="h2"
+            text="We live and breathe padel."
+            isActive={headIn}
+            delay={0.1}
             className="font-sans font-black text-[clamp(2rem,5vw,3.8rem)] leading-[1] text-bg"
-          >
-            We live and breathe padel.
-          </motion.h2>
+          />
         </div>
 
         {/* Two-column photo grid */}
